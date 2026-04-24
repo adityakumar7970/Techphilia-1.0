@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Contact Us - Rural Healthcare</title>
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,600,700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Montserrat', Arial, sans-serif; margin:0; background:#f5fafd; color:#222; }
+        .header { background:#009ca7; color:#fff; display:flex; align-items:center; padding:18px 36px; }
+        .logo { font-size:2rem; font-weight:bold; margin-right:32px; letter-spacing:1px; }
+        .nav { flex:1; display:flex; gap:28px; }
+        .nav a { color:#fff; text-decoration:none; font-weight:600; font-size:1.05rem; padding:4px 0; border-bottom:2px solid transparent; transition:border 0.2s; }
+        .nav a.active, .nav a:hover { color:#ffe082; border-bottom:2px solid #ffe082; }
+        .contact-hero { background:linear-gradient(120deg,#009ca7 0%,#00c6fb 100%); color:#fff; padding:50px 0 30px 0; text-align:center; }
+        .contact-hero h1 { font-size:2.5rem; font-weight:700; margin-bottom:10px; }
+        .contact-hero p { font-size:1.2rem; font-weight:500; margin-bottom:0; }
+        .contact-section { max-width:900px; margin:36px auto 0 auto; background:#fff; border-radius:18px; box-shadow:0 4px 24px rgba(0,156,167,0.07); padding:32px 28px; }
+        .contact-title { font-size:1.4rem; font-weight:700; color:#009ca7; margin-bottom:16px; }
+        .contact-details { margin-bottom:24px; }
+        .contact-details b { color:#00c6fb; }
+        .contact-form { display:flex; flex-direction:column; gap:12px; }
+        .contact-form input, .contact-form textarea {
+            padding:10px; border-radius:6px; border:1px solid #ccc; font-size:1rem; font-family:'Montserrat',Arial,sans-serif;
+        }
+        .contact-form button {
+            background:#009ca7; color:#fff; border:none; padding:12px 0; border-radius:6px; font-weight:600; font-size:1.1rem; cursor:pointer;
+        }
+        .contact-success { display:none; text-align:center; color:#009ca7; font-size:1.1rem; margin-top:18px; }
+        .contact-success span { font-size:2rem; }
+        @media (max-width:900px) { .contact-section { padding:16px 6px; } }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">RURAL HEALTHCARE</div>
+        <div class="nav">
+            <a href="index.html">Home</a>
+            <a href="book-lab-test.html">Book Lab Test</a>
+            <a href="emergency.html" class="active">Emergency</a>
+            <a href="faq.html">FAQ's</a>
+            <a href="contact-us.html" class="active">Contact Us</a>
+        </div>
+    </div>
+    <div class="contact-hero">
+        <h1>Contact Us</h1>
+        <p>We're here to help! Reach out for any queries, feedback, or support.</p>
+    </div>
+    <div class="contact-section">
+        <div class="contact-title">Get in Touch</div>
+        <div class="contact-details">
+            <b>Email:</b> <a href="mailto:support@medicas.com" style="color:#009ca7;text-decoration:underline;">support@ruralhealthcare.com</a><br>
+            <b>Phone:</b> <a href="tel:+919876543210" style="color:#009ca7;text-decoration:underline;">+91-9876543210</a><br>
+            <b>Address:</b> 123, Health Street, Patna, Bihar, India
+        </div>
+        <form class="contact-form" id="contactForm" autocomplete="off">
+            <input type="text" name="name" placeholder="Your Name" required>
+            <input type="email" name="email" placeholder="Your Email" required>
+            <input type="tel" name="phone" placeholder="Your Phone (optional)">
+            <textarea name="message" placeholder="Your Message" required rows="4"></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+        <div class="contact-success" id="contactSuccess">
+            <span>✅</span><br>
+            Thank you for contacting us!<br>We will get back to you soon.
+        </div>
+    </div>
+    <script>
+        var contactForm = document.getElementById('contactForm');
+        var contactSuccess = document.getElementById('contactSuccess');
+        if(contactForm) {
+            contactForm.onsubmit = function(e) {
+                e.preventDefault();
+                contactForm.style.display = 'none';
+                contactSuccess.style.display = 'block';
+            };
+        }
+    </script>
+</body>
+</html>

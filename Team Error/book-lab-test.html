@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Book Lab Test - Rural Healthcare</title>
+    <style>
+        body {
+            font-family: 'Montserrat', Arial, sans-serif;
+            margin: 0;
+            background: #fff;
+        }
+        .header {
+            display: flex;
+            align-items: center;
+            padding: 18px 36px;
+            background: #fff;
+            border-bottom: 1px solid #eee;
+        }
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #009ca7;
+            letter-spacing: 1px;
+            margin-right: 32px;
+        }
+        .nav {
+            flex: 1;
+            display: flex;
+            gap: 28px;
+        }
+        .nav a {
+            color: #222;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.05rem;
+            padding: 4px 0;
+            border-bottom: 2px solid transparent;
+            transition: border 0.2s;
+        }
+        .nav a.active, .nav a:hover {
+            color: #009ca7;
+            border-bottom: 2px solid #009ca7;
+        }
+        .cart {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            color: #009ca7;
+        }
+        .cart-icon {
+            font-size: 1.5rem;
+        }
+        .main-content {
+            display: flex;
+            margin: 32px 0 0 0;
+        }
+        .sidebar {
+            width: 270px;
+            padding: 0 24px 0 36px;
+            border-right: 1px solid #eee;
+        }
+        .filter-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+            margin-top: 18px;
+        }
+        .price-filter {
+            margin-bottom: 28px;
+        }
+        .price-range {
+            width: 90%;
+        }
+        .category-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .category-list li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 7px 0;
+            font-size: 1rem;
+            color: #009ca7;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: background 0.15s;
+        }
+        .category-list li:hover, .category-list li.active {
+            background: #e6fafd;
+        }
+        .category-count {
+            background: #e6fafd;
+            color: #009ca7;
+            border-radius: 6px;
+            padding: 2px 10px;
+            font-size: 0.95rem;
+            margin-left: 8px;
+        }
+        .content-area {
+            flex: 1;
+            padding: 0 36px;
+        }
+        .breadcrumb {
+            font-size: 1rem;
+            color: #009ca7;
+            margin-bottom: 18px;
+        }
+        .breadcrumb a {
+            color: #009ca7;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .breadcrumb span {
+            color: #333;
+            font-weight: 500;
+        }
+        .section-title {
+            font-size: 1.7rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+            margin-top: 0;
+            letter-spacing: 1px;
+        }
+        .controls {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 18px;
+        }
+        .show-select, .sort-select {
+            padding: 7px 18px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 1rem;
+        }
+        .view-toggle {
+            display: flex;
+            gap: 6px;
+        }
+        .view-toggle button {
+            background: #e6fafd;
+            border: none;
+            border-radius: 5px;
+            padding: 6px 10px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            color: #009ca7;
+        }
+        .view-toggle button.active {
+            background: #009ca7;
+            color: #fff;
+        }
+        .tests-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 28px;
+        }
+        .test-card {
+            background: #fff;
+            border: 1.5px solid #e0e0e0;
+            border-radius: 12px;
+            width: 240px;
+            min-height: 320px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 18px 12px 18px 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            position: relative;
+            transition: box-shadow 0.2s;
+        }
+        .test-card:hover {
+            box-shadow: 0 4px 18px rgba(0,156,167,0.13);
+        }
+        .discount-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: #00c6fb;
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 6px;
+            padding: 2px 10px;
+        }
+        .test-img {
+            width: 80px;
+            height: 80px;
+            margin: 32px 0 18px 0;
+            background: url('https://cdn-icons-png.flaticon.com/512/2965/2965567.png') center/contain no-repeat;
+        }
+        .test-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #222;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+        .test-price {
+            font-size: 1.1rem;
+            color: #009ca7;
+            font-weight: 700;
+        }
+        .test-old-price {
+            color: #888;
+            text-decoration: line-through;
+            font-size: 1rem;
+            margin-right: 8px;
+        }
+        .add-cart-btn {
+            margin-top: 18px;
+            background: #fff;
+            color: #009ca7;
+            border: 2px solid #009ca7;
+            border-radius: 6px;
+            padding: 8px 18px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .add-cart-btn:hover {
+            background: #009ca7;
+            color: #fff;
+        }
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top:0; left:0; width:100vw; height:100vh;
+            background: rgba(0,0,0,0.4);
+            z-index: 3000;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-content {
+            background: #fff;
+            border-radius: 14px;
+            max-width: 480px;
+            margin: auto;
+            padding: 32px 24px;
+            position: relative;
+            font-family: 'Montserrat', Arial, sans-serif;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.13);
+        }
+        .modal-close {
+            position: absolute;
+            top: 12px;
+            right: 18px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #009ca7;
+        }
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #009ca7;
+            margin-bottom: 18px;
+        }
+        .modal-section {
+            margin-bottom: 18px;
+        }
+        @media (max-width: 1100px) {
+            .main-content { flex-direction: column; }
+            .sidebar { width: 100%; border-right: none; border-bottom: 1px solid #eee; padding-bottom: 18px; }
+            .content-area { padding: 0 16px; }
+        }
+        @media (max-width: 700px) {
+            .header, .content-area, .sidebar { padding: 8px 8px; }
+            .tests-grid { gap: 12px; }
+            .test-card { width: 98vw; max-width: 340px; }
+        }
+    </style>
+    <!-- Google Fonts Montserrat -->
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,500,600,700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="header">
+        <div class="logo">Rural<span style="font-size:1.1rem;font-weight:400;color:#222;">LAB TESTS</span></div>
+        <div class="nav">
+            <a href="index.html">Home</a>
+            <a href="#" id="navScanXray">Scans & X-Rays</a>
+            <a href="book-lab-test.html" class="active" id="navBookLabTest">All Tests</a>
+            <a href="about-us.html">About Us</a>
+            <a href="faq.html" id="navFaqs">FAQ's</a>
+            <a href="contact-us.html" id="navContactUs">Contact Us</a>
+        </div>
+        <div class="cart">
+            <span class="cart-icon">🛒</span>
+            <span>0</span>
+            <span>Total</span>
+            <span style="color:#222;">₹ 0.00</span>
+        </div>
+    </div>
+    <div class="main-content">
+        <div class="sidebar">
+            <div class="filter-title">Filter by Price</div>
+            <div class="price-filter">
+                <input type="range" min="0" max="3400" value="0" class="price-range" id="minPrice">
+                <input type="range" min="0" max="3400" value="3400" class="price-range" id="maxPrice">
+                <div style="display:flex;justify-content:space-between;">
+                    <input type="text" id="minPriceVal" value="₹ 0" style="width:60px;text-align:center;" readonly>
+                    <input type="text" id="maxPriceVal" value="₹ 3400" style="width:70px;text-align:center;" readonly>
+                </div>
+            </div>
+            <div class="filter-title">Categories</div>
+            <ul class="category-list" id="categoryList">
+                <li class="active">All Tests <span class="category-count">738</span></li>
+                <li>Allergy <span class="category-count">5</span></li>
+                <li>Antibody <span class="category-count">88</span></li>
+                <li>Antigen <span class="category-count">10</span></li>
+                <li>AutoImmune Profile Tests <span class="category-count">8</span></li>
+                <li>Blood <span class="category-count">20</span></li>
+                <li>Cancer <span class="category-count">9</span></li>
+                <li>Cholesterol <span class="category-count">4</span></li>
+                <li>Covid <span class="category-count">2</span></li>
+                <li>Culture And Sensitivity <span class="category-count">21</span></li>
+                <li>Dengue <span class="category-count">2</span></li>
+            </ul>
+        </div>
+        <div class="content-area">
+            <div class="breadcrumb">
+                <a href="index.html">Home</a> &gt; <span>All Tests</span>
+            </div>
+            <div class="section-title">ALL TESTS</div>
+            <div class="controls">
+                <label>Show
+                    <select class="show-select" id="showSelect">
+                        <option>12</option>
+                        <option>24</option>
+                        <option>48</option>
+                    </select>
+                </label>
+                <div class="view-toggle">
+                    <button id="gridViewBtn" class="active" title="Grid View">&#9632;</button>
+                    <button id="listViewBtn" title="List View">&#9776;</button>
+                </div>
+                <select class="sort-select" id="sortSelect">
+                    <option>Default sorting</option>
+                    <option>Price: low to high</option>
+                    <option>Price: high to low</option>
+                    <option>Name: A-Z</option>
+                    <option>Name: Z-A</option>
+                </select>
+            </div>
+            <div class="tests-grid" id="testsGrid">
+                <!-- Example test cards -->
+                <div class="test-card">
+                    <div class="discount-badge">20.6%</div>
+                    <div class="test-img"></div>
+                    <div class="test-title">1,25 Dihydroxy Vitamin D</div>
+                    <div>
+                        <span class="test-old-price">₹ 3,905.00</span>
+                        <span class="test-price">₹ 3,099.00</span>
+                    </div>
+                    <button class="add-cart-btn"><span>🛒</span> Add to cart</button>
+                </div>
+                <div class="test-card">
+                    <div class="discount-badge">22.1%</div>
+                    <div class="test-img"></div>
+                    <div class="test-title">17 Alpha Hydroxy Progesterone</div>
+                    <div>
+                        <span class="test-old-price">₹ 1,925.00</span>
+                        <span class="test-price">₹ 1,499.00</span>
+                    </div>
+                    <button class="add-cart-btn"><span>🛒</span> Add to cart</button>
+                </div>
+                <div class="test-card">
+                    <div class="discount-badge">21.9%</div>
+                    <div class="test-img"></div>
+                    <div class="test-title">17 Hydroxy Corticosteroids, Urine 24H</div>
+                    <div>
+                        <span class="test-old-price">₹ 2,750.00</span>
+                        <span class="test-price">₹ 2,149.00</span>
+                    </div>
+                    <button class="add-cart-btn"><span>🛒</span> Add to cart</button>
+                </div>
+                <!-- Add more test cards as needed -->
+            </div>
+        </div>
+    </div>
+    <!-- Scans & X-Rays Modal -->
+    <div class="modal-overlay" id="scanXrayModal">
+        <div class="modal-content">
+            <span class="modal-close" id="closeScanXrayModal">&times;</span>
+            <div class="modal-title">Scans & X-Rays</div>
+            <div class="modal-section">
+                <button style="background:#009ca7;color:#fff;border:none;padding:10px 24px;border-radius:6px;font-weight:600;cursor:pointer;margin-bottom:10px;width:100%;">Book X-Ray</button>
+                <button style="background:#00c6fb;color:#fff;border:none;padding:10px 24px;border-radius:6px;font-weight:600;cursor:pointer;margin-bottom:10px;width:100%;">Book MRI</button>
+                <button style="background:#002e6d;color:#fff;border:none;padding:10px 24px;border-radius:6px;font-weight:600;cursor:pointer;margin-bottom:10px;width:100%;">Book CT Scan</button>
+                <button style="background:#25d366;color:#fff;border:none;padding:10px 24px;border-radius:6px;font-weight:600;cursor:pointer;width:100%;">Book Ultrasound</button>
+            </div>
+            <div class="modal-section" style="font-size:1rem;color:#333;">
+                <b>Note:</b> All scan bookings are instant and available at top diagnostic centers.
+            </div>
+        </div>
+    </div>
+    <!-- About Us Modal -->
+    <div class="modal-overlay" id="aboutUsModal">
+        <div class="modal-content">
+            <span class="modal-close" id="closeAboutUsModal">&times;</span>
+            <div class="modal-title">About Us</div>
+            <div class="modal-section" style="font-size:1.05rem;color:#333;">
+                <b>MEDICAS</b> is a leading healthcare platform providing online doctor consultations, lab test bookings, and diagnostic scan appointments. Our mission is to make healthcare accessible, affordable, and reliable for everyone.
+            </div>
+            <div class="modal-section" style="font-size:1rem;color:#009ca7;">
+                <b>Why Choose Us?</b>
+                <ul style="margin:10px 0 0 18px;">
+                    <li>Certified Labs & Trusted Doctors</li>
+                    <li>Instant Online Booking</li>
+                    <li>Affordable Packages</li>
+                    <li>24x7 Support</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <!-- FAQ's Modal -->
+    <div class="modal-overlay" id="faqsModal">
+        <div class="modal-content">
+            <span class="modal-close" id="closeFaqsModal">&times;</span>
+            <div class="modal-title">Frequently Asked Questions</div>
+            <div class="modal-section" style="font-size:1rem;color:#333;">
+                <div style="margin-bottom:18px;">
+                    <b>Q1:</b> <span style="color:#009ca7;">How do I book a lab test?</span><br>
+                    <b>A:</b> Choose your test from the list, click "Add to cart", and proceed to checkout. You can select your preferred date and time for sample collection.
+                </div>
+                <div style="margin-bottom:18px;">
+                    <b>Q2:</b> <span style="color:#009ca7;">Can I get my sample collected from home?</span><br>
+                    <b>A:</b> Yes, we offer free home sample collection for most tests. You will be contacted to confirm your address and time slot.
+                </div>
+                <div style="margin-bottom:18px;">
+                    <b>Q3:</b> <span style="color:#009ca7;">How will I receive my reports?</span><br>
+                    <b>A:</b> Reports are delivered digitally to your registered email and are also available in your MEDICAS dashboard.
+                </div>
+                <div style="margin-bottom:18px;">
+                    <b>Q4:</b> <span style="color:#009ca7;">Are the labs certified?</span><br>
+                    <b>A:</b> All partner labs are NABL/ISO certified, ensuring accuracy and reliability.
+                </div>
+                <div style="margin-bottom:18px;">
+                    <b>Q5:</b> <span style="color:#009ca7;">Can I cancel or reschedule my test?</span><br>
+                    <b>A:</b> Yes, you can cancel or reschedule your test from your account or by contacting our support team.
+                </div>
+                <div style="margin-bottom:18px;">
+                    <b>Q6:</b> <span style="color:#009ca7;">What payment methods are accepted?</span><br>
+                    <b>A:</b> We accept UPI, debit/credit cards, net banking, and wallets.
+                </div>
+                <div style="margin-bottom:18px;">
+                    <b>Q7:</b> <span style="color:#009ca7;">Is my data safe?</span><br>
+                    <b>A:</b> Yes, your data is encrypted and never shared with third parties without your consent.
+                </div>
+                <div style="margin-bottom:18px;">
+                    <b>Q8:</b> <span style="color:#009ca7;">Need more help?</span><br>
+                    <b>A:</b> Please use the <span style="color:#00c6fb;">Contact Us</span> form or email us at <b>support@medicas.com</b>.
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Contact Us Modal -->
+    <div class="modal-overlay" id="contactUsModal">
+        <div class="modal-content">
+            <span class="modal-close" id="closeContactUsModal">&times;</span>
+            <div class="modal-title">Contact Us</div>
+            <div class="modal-section" style="font-size:1rem;color:#333;">
+                <div style="margin-bottom:14px;">
+                    <b>We're here to help you!</b><br>
+                    Reach out to us for any queries, feedback, or support.
+                </div>
+                <div style="margin-bottom:10px;">
+                    <b>Email:</b> <a href="mailto:support@medicas.com" style="color:#009ca7;text-decoration:underline;">support@medicas.com</a><br>
+                    <b>Phone:</b> <a href="tel:+919876543210" style="color:#009ca7;text-decoration:underline;">+91-9876543210</a><br>
+                    <b>Address:</b> 123, Health Street, Patna, Bihar, India
+                </div>
+            </div>
+            <div class="modal-section" style="margin-bottom:0;">
+                <form id="contactForm" autocomplete="off" style="display:flex;flex-direction:column;gap:10px;">
+                    <input type="text" name="name" placeholder="Your Name" required style="padding:8px;border-radius:6px;border:1px solid #ccc;">
+                    <input type="email" name="email" placeholder="Your Email" required style="padding:8px;border-radius:6px;border:1px solid #ccc;">
+                    <input type="tel" name="phone" placeholder="Your Phone (optional)" style="padding:8px;border-radius:6px;border:1px solid #ccc;">
+                    <textarea name="message" placeholder="Your Message" required style="padding:8px;border-radius:6px;border:1px solid #ccc;min-height:60px;"></textarea>
+                    <button type="submit" style="background:#009ca7;color:#fff;border:none;padding:10px 24px;border-radius:6px;font-weight:600;cursor:pointer;">Send Message</button>
+                </form>
+                <div id="contactSuccess" style="display:none;text-align:center;color:#009ca7;font-size:1.1rem;margin-top:18px;">
+                    <span style="font-size:2rem;">✅</span><br>
+                    Thank you for contacting us!<br>We will get back to you soon.
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        // Price filter logic
+        const minRange = document.getElementById('minPrice');
+        const maxRange = document.getElementById('maxPrice');
+        const minVal = document.getElementById('minPriceVal');
+        const maxVal = document.getElementById('maxPriceVal');
+        minRange.oninput = function() {
+            let val = Math.min(Number(minRange.value), Number(maxRange.value)-100);
+            minRange.value = val;
+            minVal.value = '₹ ' + val;
+        };
+        maxRange.oninput = function() {
+            let val = Math.max(Number(maxRange.value), Number(minRange.value)+100);
+            maxRange.value = val;
+            maxVal.value = '₹ ' + val;
+        };
+
+        // Category selection
+        document.querySelectorAll('.category-list li').forEach(function(li) {
+            li.onclick = function() {
+                document.querySelectorAll('.category-list li').forEach(x => x.classList.remove('active'));
+                this.classList.add('active');
+                // Filtering logic can be added here
+            };
+        });
+
+        // SCANS & X-RAYS MODAL
+        document.getElementById('navScanXray').onclick = function(e) {
+            e.preventDefault();
+            document.getElementById('scanXrayModal').style.display = 'flex';
+        };
+        document.getElementById('closeScanXrayModal').onclick = function() {
+            document.getElementById('scanXrayModal').style.display = 'none';
+        };
+        document.getElementById('scanXrayModal').onclick = function(e) {
+            if (e.target === this) this.style.display = 'none';
+        };
+
+        // ABOUT US MODAL
+        document.getElementById('navAboutUs').onclick = function(e) {
+            e.preventDefault();
+            document.getElementById('aboutUsModal').style.display = 'flex';
+        };
+        document.getElementById('closeAboutUsModal').onclick = function() {
+            document.getElementById('aboutUsModal').style.display = 'none';
+        };
+        document.getElementById('aboutUsModal').onclick = function(e) {
+            if (e.target === this) this.style.display = 'none';
+        };
+
+        // FAQ'S MODAL
+        document.getElementById('navFaqs').onclick = function(e) {
+            e.preventDefault();
+            document.getElementById('faqsModal').style.display = 'flex';
+        };
+        document.getElementById('closeFaqsModal').onclick = function() {
+            document.getElementById('faqsModal').style.display = 'none';
+        };
+        document.getElementById('faqsModal').onclick = function(e) {
+            if (e.target === this) this.style.display = 'none';
+        };
+
+        // CONTACT US MODAL
+        document.getElementById('navContactUs').onclick = function(e) {
+            e.preventDefault();
+            document.getElementById('contactUsModal').style.display = 'flex';
+        };
+        document.getElementById('closeContactUsModal').onclick = function() {
+            document.getElementById('contactUsModal').style.display = 'none';
+            document.getElementById('contactSuccess').style.display = 'none';
+            document.getElementById('contactForm').style.display = '';
+        };
+        document.getElementById('contactUsModal').onclick = function(e) {
+            if (e.target === this) {
+                this.style.display = 'none';
+                document.getElementById('contactSuccess').style.display = 'none';
+                document.getElementById('contactForm').style.display = '';
+            }
+        };
+        // Contact form submit
+        var contactForm = document.getElementById('contactForm');
+        if(contactForm) {
+            contactForm.onsubmit = function(e) {
+                e.preventDefault();
+                contactForm.style.display = 'none';
+                document.getElementById('contactSuccess').style.display = 'block';
+            };
+        }
+
+        // Add to cart button (already active)
+        document.querySelectorAll('.add-cart-btn').forEach(function(btn) {
+            btn.onclick = function() {
+                alert('Added to cart!');
+            };
+        });
+
+        // View toggle
+        document.getElementById('gridViewBtn').onclick = function() {
+            this.classList.add('active');
+            document.getElementById('listViewBtn').classList.remove('active');
+            document.getElementById('testsGrid').style.flexDirection = 'row';
+        };
+        document.getElementById('listViewBtn').onclick = function() {
+            this.classList.add('active');
+            document.getElementById('gridViewBtn').classList.remove('active');
+            document.getElementById('testsGrid').style.flexDirection = 'column';
+        };
+
+        // Show select (pagination UI only)
+        document.getElementById('showSelect').onchange = function() {
+            alert('Show ' + this.value + ' per page (demo only)');
+        };
+        // Sort select (UI only)
+        document.getElementById('sortSelect').onchange = function() {
+            alert('Sort: ' + this.value + ' (demo only)');
+        };
+
+        // Connect Book Lab Test navigation from other files if needed
+        // (No extra code needed here since <a href="book-lab-test.html"> is already set)
+
+        // Optionally, you can add JS to handle navigation if you use buttons elsewhere:
+        // Example: If you add a button somewhere with id="bookLabTestBtn"
+        var bookLabTestBtn = document.getElementById('bookLabTestBtn');
+        if (bookLabTestBtn) {
+            bookLabTestBtn.onclick = function() {
+                window.location.href = 'book-lab-test.html';
+            };
+        }
+    </script>
+</body>
+</html>

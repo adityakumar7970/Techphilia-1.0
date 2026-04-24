@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Book Appointment - Rural Healthcare</title>
+    <style>
+        body {
+            font-family: 'Montserrat', Arial, sans-serif;
+            margin: 0;
+            background: #fff;
+            font-variant: small-caps;
+        }
+        .breadcrumb {
+            margin: 24px 0 0 40px;
+            font-size: 1rem;
+            color: #009ca7;
+        }
+        .breadcrumb a {
+            color: #009ca7;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .breadcrumb span {
+            color: #333;
+            font-weight: 500;
+        }
+        .search-bar {
+            margin: 24px 0 0 40px;
+            display: flex;
+            align-items: center;
+        }
+        .search-input {
+            width: 340px;
+            padding: 14px 24px;
+            border-radius: 32px;
+            border: 1px solid #e0e0e0;
+            font-size: 1.1rem;
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .main-section {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            margin: 40px 0 0 40px;
+        }
+        .main-info {
+            max-width: 600px;
+        }
+        .main-info h1 {
+            font-size: 2.2rem;
+            color: #002e6d;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+        .main-info .sub {
+            font-size: 1.6rem;
+            color: #00c6fb;
+            margin-bottom: 18px;
+            font-weight: 600;
+        }
+        .main-info .price {
+            font-size: 1.5rem;
+            color: #009ca7;
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+        .book-btn {
+            background: #002e6d;
+            color: #fff;
+            border: none;
+            padding: 16px 40px;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .online-count {
+            font-size: 1.1rem;
+            color: #222;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .online-dot {
+            width: 16px; height: 16px;
+            background: #2ee59d;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        .doctor-img {
+            margin-left: 60px;
+            width: 220px;
+            height: 320px;
+            background: url('https://medicasapp.com/wp-content/themes/divi-child/img/consult-now2.gif') center/cover no-repeat;
+            border-radius: 24px;
+            box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+            position: relative;
+        }
+        .specialties {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin: 32px 0;
+            flex-wrap: wrap;
+        }
+
+        .specialty-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 8px 12px;
+            flex: 1 1 150px;
+            min-width: 140px;
+            max-width: 100px;
+        }
+
+        .specialty {
+            text-align: center;
+            width: 100%;
+            height: 140px;
+            margin: 8px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            padding: 16px 8px;
+        }
+
+        .specialty-icon {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+        }
+
+        .specialty-icon img {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+        }
+
+        .specialty-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin: 8px 0 4px 0;
+            color: #333;
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        /*.specialties-section {
+            margin: 48px 0 0 40px;
+        }
+        .specialties-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 24px;
+            color: #222;
+        }
+        .specialties-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: center;
+        }
+        .specialty-card {
+            text-align: center;
+            width: 120px;
+        }
+        .specialty-icon {
+            font-size: 2.5rem;
+            margin-bottom: 8px;
+            display: block;
+        }
+        .specialty-name {
+            font-size: 1rem;
+            color: #222;
+            font-weight: 600;
+        }
+        .specialty-book {
+            color: #00c6fb;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            display: block;
+            margin-top: 4px;
+        }*/
+        .view-all-btn {
+            background: #002e6d;
+            color: #fff;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            margin: 32px 0 0 40px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .app-download {
+            position: fixed;
+            right: 32px;
+            top: 180px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 100;
+        }
+        .app-download span { font-size: 0.9rem; margin-bottom: 8px; }
+        .whatsapp-btn {
+            position: fixed;
+            right: 32px;
+            bottom: 32px;
+            background: #25d366;
+            color: #fff;
+            border-radius: 50%;
+            width: 56px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+            cursor: pointer;
+            z-index: 100;
+        }
+        @media (max-width: 900px) {
+            .main-section { flex-direction: column; margin-left: 16px; }
+            .doctor-img { margin-left: 0; margin-top: 24px; }
+            .specialties-section { margin-left: 16px; }
+            .view-all-btn { margin-left: 16px; }
+        }
+        @media (max-width: 600px) {
+            .breadcrumb, .search-bar, .main-section, .specialties-section, .view-all-btn { margin-left: 8px; }
+            .doctor-img { width: 140px; height: 180px; }
+            .specialties-list { gap: 18px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="breadcrumb">
+        <a href="index.html">Home</a> &gt; <span>Book Appointment</span>
+    </div>
+    <div class="main-section">
+        <div class="main-info">
+            <h1>Book Appointment in India –<br>Instant Access with Specialists</h1>
+            <div class="sub">Clinic Appointment<span style="color:#009ca7;font-weight:700;"></span></div>
+            <button class="book-btn" id="bookNowBtn">Book Appointment</button>
+            <div class="online-count">
+                <span class="online-dot"></span>
+                <span><b>50+</b> Doctors Available Now</span>
+            </div>
+        </div>
+        <div class="doctor-img"></div>
+    </div>
+    <div class="specialties-section">
+        <div class="specialties-title">Book Appointment Across All Specialties</div>
+        <div class="specialties">
+        <div class="specialty-container">
+            <div class="specialty">
+                <div class="specialty-icon">
+                    <img alt="Dermatology" src="https://medicasapp.com/wp-content/uploads/2025/02/p2.png" class="margin-10px-bottom">
+                </div>
+                <div class="specialty-title">Dermatology</div>
+                <a class="book-now" href="#">Book Now</a>
+            </div>
+        </div>
+        <div class="specialty-container">
+            <div class="specialty">
+                <div class="specialty-icon">
+                <img alt="Endocrinology" src="https://medicasapp.com/wp-content/uploads/2025/02/Endocrinology.png" class="margin-10px-bottom">
+                </div>
+                <div class="specialty-title">Endocrinology</div>
+                <a class="book-now" href="#">Book Now</a>
+            </div>
+        </div>
+        <div class="specialty-container">
+            <div class="specialty">
+                <div class="specialty-icon">
+                    <img alt="Orthopedics" src="https://medicasapp.com/wp-content/uploads/2025/01/p6.png">
+                    </div>
+                <div class="specialty-title">Orthopedics</div>
+                <a class="book-now" href="#">Book Now</a>
+            </div>
+        </div>
+        <div class="specialty-container">
+            <div class="specialty">
+                <div class="specialty-icon">
+                    <img alt="Ophthalmology" src="https://medicasapp.com/wp-content/uploads/2025/02/p5.png" class="margin-10px-bottom">
+                </div>
+                <div class="specialty-title">Ophthalmology</div>
+                <a class="book-now" href="#">Book Now</a>
+            </div>
+        </div>
+        <div class="specialty-container">
+            <div class="specialty">
+                <div class="specialty-icon">
+                    <img alt="Obstetrics Gynecology" src="https://medicasapp.com/wp-content/uploads/2025/02/p8.png" class="margin-10px-bottom">
+                </div>
+                <div class="specialty-title">Obstetrics Gynecology</div>
+                <a class="book-now" href="#">Book Now</a>
+            </div>
+        </div>
+        <div class="specialty-container">
+            <div class="specialty">
+                <div class="specialty-icon">
+                    <img alt="Body pains" src="https://medicasapp.com/wp-content/uploads/2025/02/g5-1.png" class="margin-10px-bottom">
+                </div>
+                <div class="specialty-title">Body pains</div>
+                <a class="book-now" href="#">Book Now</a>
+            </div>
+        </div>
+        <div class="specialty-container">
+            <div class="specialty">
+                <div class="specialty-icon">
+                    <img alt="Diarrhea" src="https://medicasapp.com/wp-content/uploads/2025/02/c8.png" class="margin-10px-bottom">
+                </div>
+                <div class="specialty-title">Diarrhea</div>
+                <a class="book-now" href="#">Book Now</a>
+            </div>
+        </div>
+        <div class="specialty-container">
+            <div class="specialty">
+                <div class="specialty-icon">
+                    <img alt="Skin Rashes" src="https://medicasapp.com/wp-content/uploads/2025/02/c7.png" class="margin-10px-bottom">
+                </div>
+                <div class="specialty-title">skin Rashes</div>
+                <a class="book-now" href="#">Book Now</a>
+            </div>
+        </div>
+    </div>
+    </div>
+    <button class="view-all-btn" id="viewAllBtn">View All</button>
+    <div class="app-download">
+        <span>Get App</span>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Play Store" style="height:32px;">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/67/App_Store_badge_EN.svg" alt="App Store" style="height:32px;">
+    </div>
+    <div class="whatsapp-btn">
+        <span>💬</span>
+    </div>
+    <!-- Booking Modal -->
+    <div id="bookingModal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.4); z-index:2000; align-items:center; justify-content:center;">
+        <div style="background:#fff; padding:32px 24px; border-radius:16px; max-width:400px; margin:auto; position:relative;">
+            <span id="closeBookingModal" style="position:absolute; top:12px; right:16px; font-size:1.5rem; cursor:pointer;">&times;</span>
+            <h2 style="margin-top:0;">Book Appointment</h2>
+            <form id="bookingForm">
+                <input type="text" name="name" placeholder="Full Name" required style="width:100%; margin-bottom:12px; padding:10px; border-radius:6px; border:1px solid #ccc;">
+                <input type="tel" name="phone" placeholder="Phone Number" required style="width:100%; margin-bottom:12px; padding:10px; border-radius:6px; border:1px solid #ccc;">
+                <input type="email" name="email" placeholder="Email" required style="width:100%; margin-bottom:12px; padding:10px; border-radius:6px; border:1px solid #ccc;">
+                <select name="gender" required style="width:100%; margin-bottom:12px; padding:10px; border-radius:6px;">
+                    <option value="">Gender</option>
+                    <option>Male</option>
+                    <option>Female</option>
+                    <option>Other</option>
+                </select>
+                <input type="number" name="age" placeholder="Age" min="0" required style="width:100%; margin-bottom:12px; padding:10px; border-radius:6px; border:1px solid #ccc;">
+                <input type="date" name="date" required style="width:100%; margin-bottom:12px; padding:10px; border-radius:6px; border:1px solid #ccc;">
+                <input type="time" name="time" required style="width:100%; margin-bottom:12px; padding:10px; border-radius:6px; border:1px solid #ccc;">
+                <select name="speciality" required style="width:100%; margin-bottom:12px; padding:10px; border-radius:6px;">
+                    <option value="">Select Speciality</option>
+                    <option>General Practitioner</option>
+                    <option>Dental</option>
+                    <option>Orthopedics</option>
+                    <option>Pediatrics</option>
+                    <option>Obstetrics Gynecology</option>
+                    <option>Cardiology</option>
+                    <option>Psychology</option>
+                    <option>Oncology</option>
+                </select>
+                <textarea name="notes" placeholder="Additional Notes" style="width:100%; margin-bottom:12px; padding:10px; border-radius:6px; border:1px solid #ccc;"></textarea>
+                <button type="submit" style="width:100%; background:#009ca7; color:#fff; border:none; padding:10px; border-radius:6px; font-weight:600; cursor:pointer;">Book</button>
+            </form>
+            <div id="bookingSuccess" style="display:none; text-align:center; color:#009ca7; font-size:1.1rem; margin-top:18px;">
+                <span style="font-size:2rem;">✅</span><br>
+                Your appointment has been booked successfully!
+            </div>
+        </div>
+    </div>
+    <!-- View All Modal -->
+    <div id="viewAllModal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.4); z-index:2100; align-items:center; justify-content:center;">
+        <div style="background:#fff; padding:32px 24px; border-radius:16px; max-width:500px; margin:auto; position:relative;">
+            <span id="closeViewAllModal" style="position:absolute; top:12px; right:16px; font-size:1.5rem; cursor:pointer;">&times;</span>
+            <h2 style="margin-top:0;">All Specialties</h2>
+            <ul style="list-style:none; padding:0; margin:0;">
+                <li style="margin-bottom:10px;">🧴 Dermatology</li>
+                <li style="margin-bottom:10px;">👨‍⚕️ General Practitioner</li>
+                <li style="margin-bottom:10px;">⚕️ Endocrinology</li>
+                <li style="margin-bottom:10px;">🦷 Dental</li>
+                <li style="margin-bottom:10px;">👁️ Ophthalmology</li>
+                <li style="margin-bottom:10px;">🦵 Orthopedics</li>
+                <li style="margin-bottom:10px;">🧒 Pediatrics</li>
+                <li style="margin-bottom:10px;">👩‍🦰 Obstetrics Gynecology</li>
+                <li style="margin-bottom:10px;">❤️ Cardiology</li>
+                <li style="margin-bottom:10px;">😊 Psychology</li>
+                <li style="margin-bottom:10px;">🦠 Oncology</li>
+                <!-- Add more specialties as needed -->
+            </ul>
+        </div>
+    </div>
+    <script>
+        document.getElementById('bookNowBtn').onclick = function() {
+            document.getElementById('bookingModal').style.display = 'flex';
+        };
+        document.getElementById('closeBookingModal').onclick = function() {
+            document.getElementById('bookingModal').style.display = 'none';
+        };
+        document.getElementById('bookingModal').onclick = function(e) {
+            if (e.target === this) this.style.display = 'none';
+        };
+        document.getElementById('bookingForm').onsubmit = function(e) {
+            e.preventDefault();
+            document.getElementById('bookingForm').style.display = 'none';
+            document.getElementById('bookingSuccess').style.display = 'block';
+            setTimeout(function() {
+                document.getElementById('bookingModal').style.display = 'none';
+                document.getElementById('bookingForm').reset();
+                document.getElementById('bookingForm').style.display = 'block';
+                document.getElementById('bookingSuccess').style.display = 'none';
+            }, 1800);
+        };
+        document.getElementById('viewAllBtn').onclick = function() {
+            document.getElementById('viewAllModal').style.display = 'flex';
+        };
+        document.getElementById('closeViewAllModal').onclick = function() {
+            document.getElementById('viewAllModal').style.display = 'none';
+        };
+        document.getElementById('viewAllModal').onclick = function(e) {
+            if (e.target === this) this.style.display = 'none';
+        };
+    </script>
+</body>
+</html>
